@@ -1,0 +1,107 @@
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Romantasy · zero apologies</p>
+    <h1 class="hero-title">“Just one more chapter.” — famous last words.</h1>
+    <p class="hero-lead">
+      For readers who’ll riot over <strong>ACOTAR</strong>, scream through <strong>Fourth Wing</strong>, and pretend tomorrow isn’t real.
+      Loud takes. Soft ships. Spoilers only where people deserve them.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/posts" class="btn btn-primary">Feed the obsession</a>
+      <a routerLink="/about" class="btn btn-ghost">Why we exist</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero-books">
+      @for (img of heroBookImages; track img.src; let i = $index) {
+        <figure class="hero-book-frame" [class]="'hero-book-' + i">
+          <img [src]="img.src" [alt]="img.alt" width="220" height="275" loading="lazy" decoding="async" />
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="romantasy" aria-labelledby="romantasy-heading">
+  <div class="romantasy-inner">
+    <div class="romantasy-head">
+      <p class="eyebrow">The obsession shelf</p>
+      @if (auth.isLoggedIn()) {
+        <h2 id="romantasy-heading">Your reads. Your meltdowns. Your spoiler lanes.</h2>
+        <p class="romantasy-lead">
+          Threads, lists, and tagged chaos for the worlds below—plus whatever we’re screaming about next.
+        </p>
+        <p class="romantasy-cta">
+          <a routerLink="/posts" class="romantasy-cta-link">Go to posts</a>
+          <span class="romantasy-cta-hint">— essays, reactions, full recap energy.</span>
+        </p>
+      } @else {
+        <h2 id="romantasy-heading">Want in on this chaos?</h2>
+        <p class="romantasy-lead">
+          Sign up for spoiler-safe lanes, TBR threads, and midnight-drop freakouts—starting with <strong>ACOTAR</strong>,
+          <strong>Fourth Wing</strong>, and whatever owns our group chat next.
+        </p>
+        <p class="romantasy-cta">
+          <a routerLink="/register" class="romantasy-cta-link">Create an account</a>
+          <span class="romantasy-cta-hint">to save series, follow posts, and jump into threads.</span>
+        </p>
+      }
+    </div>
+    <ul class="romantasy-grid">
+      @for (card of romantasyCards; track card.id) {
+        <li>
+          <article class="romantasy-card">
+            <div class="romantasy-cover">
+              <img [src]="card.coverSrc" [alt]="card.coverAlt" width="640" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="romantasy-card-body">
+              <p class="romantasy-series">{{ card.series }}</p>
+              <blockquote class="romantasy-quote">
+                <p>“{{ card.quote }}”</p>
+              </blockquote>
+              <p class="romantasy-perk">{{ card.perk }}</p>
+              <p class="romantasy-attribution">{{ card.attribution }}</p>
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Fresh off the TBR pile</h2>
+    <p class="panel-sub">Quick reads before we spiral into another series.</p>
+  </div>
+  <div class="card-grid">
+    @for (post of highlights; track post.title) {
+      <article class="post-card">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <span class="meta">{{ post.readTime }} read</span>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>New posts hit different in your inbox</h2>
+    <p>No spam—just drops when there’s something worth staying up for.</p>
+    <form class="signup" (submit)="$event.preventDefault()">
+      <label class="sr-only" for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="email-input"
+      />
+      <button type="submit" class="btn btn-primary">Notify me</button>
+    </form>
+    <p class="fine-print">This is a demo field for now—wire it up when you’re ready.</p>
+  </div>
+</section>

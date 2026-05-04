@@ -1,0 +1,265 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+  margin: 0 0 0.75rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.hero-lead {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+  margin: 0 0 1.75rem;
+  max-width: 34rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.hero-art {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glow {
+  position: absolute;
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    color-mix(in srgb, var(--accent-warm) 15%, transparent) 55%,
+    transparent 70%
+  );
+  filter: blur(2px);
+}
+
+.hero-books {
+  position: relative;
+  width: min(100%, 300px);
+  height: 260px;
+  margin: 0 auto;
+}
+
+.hero-book-frame {
+  position: absolute;
+  margin: 0;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  border: 2px solid color-mix(in srgb, #fff 75%, var(--accent-deep));
+}
+
+.hero-book-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-book-0 {
+  width: 56%;
+  height: 78%;
+  left: 0;
+  top: 6%;
+  transform: rotate(-8deg);
+  z-index: 1;
+}
+
+.hero-book-1 {
+  width: 54%;
+  height: 74%;
+  right: 2%;
+  top: 18%;
+  transform: rotate(10deg);
+  z-index: 2;
+}
+
+.hero-book-2 {
+  width: 52%;
+  height: 70%;
+  left: 22%;
+  bottom: 0;
+  transform: rotate(-3deg);
+  z-index: 3;
+}
+
+.panel {
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) clamp(3.5rem, 8vw, 5.5rem);
+  background: color-mix(in srgb, var(--surface-elevated) 92%, var(--accent-soft));
+  border-block: 1px solid var(--border-soft);
+}
+
+.panel-head {
+  max-width: 40rem;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+
+.panel-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+.panel-sub {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+.card-grid {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.post-card {
+  background: var(--surface);
+  border-radius: 1rem;
+  padding: 1.35rem 1.35rem 1.25rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+.post-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.post-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
+}
+
+.newsletter {
+  padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem);
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.newsletter-inner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 1.85rem);
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.newsletter-inner > p {
+  margin: 0 0 1.5rem;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+.signup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  align-items: stretch;
+  margin-bottom: 0.75rem;
+}
+
+.email-input {
+  flex: 1 1 200px;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.email-input::placeholder {
+  color: color-mix(in srgb, var(--ink-muted) 65%, transparent);
+}
+
+.email-input:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.fine-print {
+  margin: 0;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--ink-muted) 85%, transparent);
+}

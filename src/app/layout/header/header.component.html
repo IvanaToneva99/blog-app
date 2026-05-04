@@ -1,0 +1,88 @@
+<header class="header">
+  <a routerLink="/" class="brand" aria-label="One More Chapter home">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hlBrandBg" x1="6" y1="4" x2="42" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffe8cf" />
+            <stop offset="0.4" stop-color="#e8954c" />
+            <stop offset="1" stop-color="#6b2a3d" />
+          </linearGradient>
+          <linearGradient id="hlBrandMoon" x1="28" y1="8" x2="40" y2="22" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fffdf8" />
+            <stop offset="1" stop-color="#ffd6c4" />
+          </linearGradient>
+          <mask id="hlBrandMoonMask">
+            <rect width="48" height="48" fill="white" />
+            <circle cx="39" cy="11" r="5.2" fill="black" />
+          </mask>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#hlBrandBg)" />
+        <!-- Crescent -->
+        <circle cx="32" cy="12" r="6.5" fill="url(#hlBrandMoon)" mask="url(#hlBrandMoonMask)" opacity="0.98" />
+        <!-- Stars -->
+        <path
+          fill="#fffdf8"
+          opacity="0.95"
+          d="M12 11.5l.6 1.7 1.8.1-1.4 1.1.5 1.7-1.5-.9-1.5.9.5-1.7-1.4-1.1 1.8-.1.6-1.7z"
+        />
+        <path
+          fill="#fffdf8"
+          opacity="0.85"
+          d="M17 8l.45 1.3 1.35.1-1.05.85.4 1.3-1.15-.7-1.15.7.4-1.3-1.05-.85 1.35-.1L17 8z"
+        />
+        <circle cx="9.5" cy="16.5" r="0.9" fill="#fffdf8" opacity="0.8" />
+        <!-- Open book -->
+        <path
+          fill="#fff9f3"
+          fill-opacity="0.98"
+          d="M9 31c5.5-2.2 9.5-2.2 15 0v11c-5.5-2.3-9.5-2.3-15 0V31z"
+        />
+        <path
+          fill="#fde4d4"
+          fill-opacity="0.95"
+          d="M24 31c5.5-2.2 9.5-2.2 15 0v11c-5.5-2.3-9.5-2.3-15 0V31z"
+        />
+        <path stroke="#fffdf8" stroke-opacity="0.55" stroke-width="0.75" d="M24 31.5v10.2" />
+        <!-- Tiny heart spark -->
+        <path
+          fill="#ffd4e0"
+          fill-opacity="0.85"
+          d="M24 27.2c-.8-1.1-2.3-1.2-3.2-.2-.8 1-.4 2.4.8 3.4l2.4 2 2.4-2c1.2-1 1.6-2.4.8-3.4-.9-1-2.4-.9-3.2.2z"
+        />
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">
+        <span class="brand-line">One More</span>
+        <span class="brand-line brand-line-accent">Chapter</span>
+      </span>
+      <span class="brand-tag">romantasy · sleep optional · spoilers welcome</span>
+    </span>
+  </a>
+
+  <div class="header-end">
+    @if (auth.isLoggedIn()) {
+      <nav class="nav" aria-label="Primary">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link"
+          >Home</a
+        >
+        <a routerLink="/posts" routerLinkActive="active" class="nav-link">Posts</a>
+        <a routerLink="/about" routerLinkActive="active" class="nav-link">About</a>
+      </nav>
+    }
+    <div class="auth-actions" role="group" aria-label="Account">
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/login" routerLinkActive="auth-active" class="auth-btn auth-btn-outline">Log in</a>
+        <a routerLink="/register" routerLinkActive="auth-active-primary" class="auth-btn auth-btn-fill">Register</a>
+      } @else {
+        <span class="user-email" title="Signed in">{{ auth.userEmail() }}</span>
+        <button type="button" class="auth-btn auth-btn-outline" (click)="logout()">Log out</button>
+      }
+    </div>
+  </div>
+</header>
